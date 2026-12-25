@@ -126,7 +126,7 @@ export default function App() {
     <div className="app-shell">
       <header className="navbar">
         <div className="brand">
-          <span>APPEX ESPORT</span>
+          <span>DUO FINDER</span>
           <span className="brand-badge">OWNER PANEL</span>
         </div>
         <nav className="nav-links">
