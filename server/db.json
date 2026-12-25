@@ -1,0 +1,81 @@
+{
+  "matches": [
+    {
+      "id": "m1",
+      "title": "Appex BGMI Erangel Classic #12",
+      "game": "BGMI",
+      "map": "Erangel",
+      "mode": "Squad",
+      "entryFee": 50,
+      "prizePool": 2500,
+      "maxSlots": 100,
+      "startTime": "2026-12-25T06:24:35.602Z",
+      "status": "upcoming",
+      "roomId": "TBA",
+      "roomPass": "TBA",
+      "createdAt": "2026-12-25T04:24:35.602Z"
+    },
+    {
+      "id": "m2",
+      "title": "Free Fire Bermuda Rush #08",
+      "game": "Free Fire",
+      "map": "Bermuda",
+      "mode": "Solo",
+      "entryFee": 30,
+      "prizePool": 1200,
+      "maxSlots": 48,
+      "startTime": "2026-12-25T09:24:35.602Z",
+      "status": "upcoming",
+      "roomId": "TBA",
+      "roomPass": "TBA",
+      "createdAt": "2026-12-25T04:24:35.602Z"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "r1",
+      "playerName": "Aarav Sharma",
+      "teamName": "Team Hydra",
+      "game": "BGMI",
+      "inGameId": "5129485712",
+      "phone": "9876543210",
+      "upiId": "aarav@upi",
+      "matchId": "m1",
+      "matchTitle": "Appex BGMI Erangel Classic #12",
+      "status": "verified",
+      "createdAt": "2026-12-25T03:24:35.602Z"
+    }
+  ],
+  "results": [
+    {
+      "id": "res1",
+      "matchId": "m0",
+      "matchTitle": "Appex BGMI Miramar Showdown #11",
+      "game": "BGMI",
+      "completedAt": "2026-12-24T04:24:35.602Z",
+      "rankings": [
+        {
+          "rank": 1,
+          "playerName": "RohitOP",
+          "teamName": "SoulX",
+          "kills": 11,
+          "prize": 1200
+        },
+        {
+          "rank": 2,
+          "playerName": "ViperFF",
+          "teamName": "GodLike",
+          "kills": 8,
+          "prize": 700
+        },
+        {
+          "rank": 3,
+          "playerName": "Shadow99",
+          "teamName": "ApexSquad",
+          "kills": 6,
+          "prize": 400
+        }
+      ]
+    }
+  ]
+}
