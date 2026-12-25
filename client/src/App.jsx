@@ -252,7 +252,7 @@ export default function App() {
               Auto-Updating Live (5s)
             </div>
           </div>
-          <img className="hero-img" src="/images/hero-esports.png" alt="Duo Finder Arena" />
+          <img className="hero-img" src="images/hero-esports.png" alt="Duo Finder Arena" />
         </section>
 
         {view === 'tournaments' && (
@@ -267,7 +267,7 @@ export default function App() {
                   <div className="card" key={m.id}>
                     <img
                       className="card-banner"
-                      src={m.game === 'BGMI' ? '/images/bgmi-card.png' : '/images/ff-card.png'}
+                      src={m.game === 'BGMI' ? 'images/bgmi-card.png' : 'images/ff-card.png'}
                       alt={`${m.game} tournament banner`}
                     />
                     <div className="card-header">
