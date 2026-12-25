@@ -91,22 +91,29 @@ h1, h2, h3, .brand {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  background: rgba(22, 30, 48, 0.85);
-  border: 1px solid var(--border);
-  color: var(--text);
-  transition: transform 0.2s, border-color 0.2s, color 0.2s;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: none;
+  color: #ffffff;
+  transition: transform 0.2s, filter 0.2s;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
 .social-icon:hover {
-  transform: translateY(-2px);
+  transform: translateY(-2px) scale(1.05);
+  filter: brightness(1.1);
 }
 
-.social-ig:hover { border-color: #e1306c; color: #e1306c; }
-.social-yt:hover { border-color: #ff0000; color: #ff0000; }
-.social-wa:hover { border-color: #25d366; color: #25d366; }
+.social-ig {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+.social-yt {
+  background: #ff0000;
+}
+.social-wa {
+  background: #25d366;
+}
 
 .nav-links {
   display: flex;
@@ -485,22 +492,29 @@ th {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  background: rgba(22, 30, 48, 0.85);
-  border: 1px solid var(--border);
-  color: var(--text);
-  transition: transform 0.2s, border-color 0.2s, color 0.2s;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: none;
+  color: #ffffff;
+  transition: transform 0.2s, filter 0.2s;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
 .social-icon:hover {
-  transform: translateY(-2px);
+  transform: translateY(-2px) scale(1.05);
+  filter: brightness(1.1);
 }
 
-.social-ig:hover { border-color: #e1306c; color: #e1306c; }
-.social-yt:hover { border-color: #ff0000; color: #ff0000; }
-.social-wa:hover { border-color: #25d366; color: #25d366; }
+.social-ig {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+.social-yt {
+  background: #ff0000;
+}
+.social-wa {
+  background: #25d366;
+}
 
 .nav-links {
     width: 100%;

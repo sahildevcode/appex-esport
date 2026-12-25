@@ -252,7 +252,6 @@ export default function App() {
               Auto-Updating Live (5s)
             </div>
           </div>
-          <img className="hero-img" src="images/hero-esports.png" alt="Duo Finder Arena" />
         </section>
 
         {view === 'tournaments' && (
