@@ -266,7 +266,7 @@ export default function App() {
                   <div className="card" key={m.id}>
                     <img
                       className="card-banner"
-                      src={m.game === 'BGMI' ? 'images/bgmi-card.png' : 'images/ff-card.png'}
+                      src={m.imageUrl || (m.game === 'BGMI' ? 'images/bgmi-card.png' : 'images/ff-card.png')}
                       alt={`${m.game} tournament banner`}
                     />
                     <div className="card-header">
@@ -395,6 +395,14 @@ export default function App() {
                   <h3>{res.matchTitle}</h3>
                   <span className={`tag ${res.game === 'BGMI' ? 'tag-bgmi' : 'tag-ff'}`}>{res.game}</span>
                 </div>
+                {res.resultImage && (
+                  <img
+                    src={res.resultImage}
+                    alt={`${res.matchTitle} scoreboard`}
+                    style={{ width: '100%', maxHeight: '360px', objectFit: 'contain', borderRadius: '8px', background: '#07090f' }}
+                  />
+                )}
+                {res.rankings && res.rankings.length > 0 && (
                 <div className="table-wrap" style={{ marginBottom: 0 }}>
                   <table>
                     <thead>
@@ -419,6 +427,7 @@ export default function App() {
                     </tbody>
                   </table>
                 </div>
+                )}
               </div>
             ))}
           </section>

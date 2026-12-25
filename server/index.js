@@ -8,7 +8,7 @@ const PORT = process.env.PORT || 5000;
 const DB_PATH = path.join(__dirname, 'db.json');
 
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '10mb' }));
 
 // Seed initial data so the platform looks ready immediately
 function getInitialData() {
@@ -149,7 +149,7 @@ app.delete('/api/registrations/:id', (req, res) => {
 
 // Owner: create upcoming match
 app.post('/api/matches', (req, res) => {
-  const { title, game, map, mode, entryFee, prizePool, maxSlots, startTime, roomId, roomPass } = req.body;
+  const { title, game, map, mode, entryFee, prizePool, maxSlots, startTime, roomId, roomPass, imageUrl } = req.body;
   if (!title || !game || !startTime) {
     return res.status(400).json({ error: 'Title, game, and startTime are required.' });
   }
@@ -167,6 +167,7 @@ app.post('/api/matches', (req, res) => {
     status: 'upcoming',
     roomId: roomId || 'TBA',
     roomPass: roomPass || 'TBA',
+    imageUrl: imageUrl || '',
     createdAt: new Date().toISOString()
   };
   db.matches.push(newMatch);
@@ -200,9 +201,9 @@ app.delete('/api/matches/:id', (req, res) => {
 
 // Owner: publish match result (auto-marks match as completed)
 app.post('/api/results', (req, res) => {
-  const { matchId, matchTitle, game, rankings } = req.body;
-  if (!matchTitle || !game || !Array.isArray(rankings) || rankings.length === 0) {
-    return res.status(400).json({ error: 'matchTitle, game, and rankings are required.' });
+  const { matchId, matchTitle, game, rankings, resultImage } = req.body;
+  if (!matchTitle || !game || (!Array.isArray(rankings) && !resultImage)) {
+    return res.status(400).json({ error: 'matchTitle, game, and either rankings or resultImage are required.' });
   }
   const db = readDb();
   const newResult = {
@@ -210,8 +211,9 @@ app.post('/api/results', (req, res) => {
     matchId: matchId || '',
     matchTitle,
     game,
+    resultImage: resultImage || '',
     completedAt: new Date().toISOString(),
-    rankings: rankings.map((r, idx) => ({
+    rankings: (rankings || []).map((r, idx) => ({
       rank: Number(r.rank) || idx + 1,
       playerName: r.playerName,
       teamName: r.teamName || 'Solo',
